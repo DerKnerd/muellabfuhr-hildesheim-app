@@ -30,6 +30,27 @@ Use the run configurations provided by the run widget in your IDE's toolbar. You
 
 The managed emulator matrix runs phone and tablet profiles on API 28 and API 37, the API levels verified by the E2E suite. It uses Google APIs system images for the app's maps integration; install the API 28 x86 and API 37 x86_64 system images through Android SDK Manager before running the full matrix.
 
+### Running iOS UI tests
+
+Run the end-to-end UI suite on the iPhone Duo, latest iPhone, and 11-inch iPad simulators:
+
+```sh
+for destination in \
+  'platform=iOS Simulator,name=iPhone Duo,OS=latest' \
+  'platform=iOS Simulator,name=iPhone 18 Pro,OS=latest' \
+  'platform=iOS Simulator,name=iPad Pro 11-inch (M5),OS=latest'
+do
+  xcodebuild test \
+    -project iosApp/iosApp.xcodeproj \
+    -scheme iOSE2E \
+    -destination "$destination" \
+    -parallel-testing-enabled NO \
+    CODE_SIGNING_ALLOWED=NO || exit 1
+done
+```
+
+The UI tests set the `firstSync` preference at launch so they can exercise the app without depending on a live data sync.
+
 ---
 
 Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…

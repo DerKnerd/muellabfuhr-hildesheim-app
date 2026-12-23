@@ -6,12 +6,23 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXContainerItemProxy section */
+		EE297457EE3B4BB7AA2F005D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2216C5769A6C4004B35FCA79 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 72B07065C98574D225513F00;
+			remoteInfo = iosApp;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		79A2200FB8A9F7155A88CA76 /* Muellabfuhr Hildesheim.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Muellabfuhr Hildesheim.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		C64B8D3A3A774108A6B1F632 /* iosAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = iosAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		007CEBFFB468E1344A077577 /* Exceptions for "iosApp" folder in "iosApp" target */ = {
+		007CEBFFB468E1344A077577 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
@@ -21,22 +32,46 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		70FCA91CE9BC4B9D98AC1A05 /* iosAppUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = iosAppUITests;
+			sourceTree = "<group>";
+		};
 		819512266900A4D651D23156 /* iosApp */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				007CEBFFB468E1344A077577 /* Exceptions for "iosApp" folder in "iosApp" target */,
+				007CEBFFB468E1344A077577 /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
+			);
+			explicitFileTypes = {
+			};
+			explicitFolders = (
 			);
 			path = iosApp;
 			sourceTree = "<group>";
 		};
 		FA01D5EEB28A97CDF159DE07 /* Configuration */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
 			path = Configuration;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		A48615F6B1D84B23B7C10C9D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		BAD7C3B8F548AD84C88A8512 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -51,6 +86,7 @@
 			isa = PBXGroup;
 			children = (
 				79A2200FB8A9F7155A88CA76 /* Muellabfuhr Hildesheim.app */,
+				C64B8D3A3A774108A6B1F632 /* iosAppUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -60,6 +96,7 @@
 			children = (
 				FA01D5EEB28A97CDF159DE07 /* Configuration */,
 				819512266900A4D651D23156 /* iosApp */,
+				70FCA91CE9BC4B9D98AC1A05 /* iosAppUITests */,
 				069886F05FB7084F8F9AF0B4 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -88,6 +125,27 @@
 			productReference = 79A2200FB8A9F7155A88CA76 /* Muellabfuhr Hildesheim.app */;
 			productType = "com.apple.product-type.application";
 		};
+		A214851FF4B54586A8CC6E59 /* iosAppUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 18C97DF05E454A98A8B533E5 /* Build configuration list for PBXNativeTarget "iosAppUITests" */;
+			buildPhases = (
+				E7F41EC7D7FC4B22A5506DD /* Sources */,
+				A48615F6B1D84B23B7C10C9D /* Frameworks */,
+				4F9B8B8BE83E43869EDBD9B6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A0A3E3267B924FA4AA47ACCD /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				70FCA91CE9BC4B9D98AC1A05 /* iosAppUITests */,
+			);
+			name = iosAppUITests;
+			productName = iosAppUITests;
+			productReference = C64B8D3A3A774108A6B1F632 /* iosAppUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -100,6 +158,10 @@
 				TargetAttributes = {
 					72B07065C98574D225513F00 = {
 						CreatedOnToolsVersion = 16.2;
+					};
+					A214851FF4B54586A8CC6E59 = {
+						CreatedOnToolsVersion = 27.3;
+						TestTargetID = 72B07065C98574D225513F00;
 					};
 				};
 			};
@@ -122,11 +184,19 @@
 			projectRoot = "";
 			targets = (
 				72B07065C98574D225513F00 /* iosApp */,
+				A214851FF4B54586A8CC6E59 /* iosAppUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		4F9B8B8BE83E43869EDBD9B6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		9D62A8FC4463A17D952BB2A9 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -166,7 +236,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E7F41EC7D7FC4B22A5506DD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A0A3E3267B924FA4AA47ACCD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 72B07065C98574D225513F00 /* iosApp */;
+			targetProxy = EE297457EE3B4BB7AA2F005D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		3F90D4291E11C17F97401821 /* Release */ = {
@@ -368,6 +453,40 @@
 			};
 			name = Release;
 		};
+		CDB2BA49846C4C9CA943CD40 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.imanuel.abfuhr.iosAppUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = iosApp;
+			};
+			name = Debug;
+		};
+		D8943C7A0FD44F7AA8BB3D32 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.imanuel.abfuhr.iosAppUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = iosApp;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -376,6 +495,15 @@
 			buildConfigurations = (
 				8C92E0114D2E9BBAB71B662D /* Debug */,
 				3F90D4291E11C17F97401821 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		18C97DF05E454A98A8B533E5 /* Build configuration list for PBXNativeTarget "iosAppUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CDB2BA49846C4C9CA943CD40 /* Debug */,
+				D8943C7A0FD44F7AA8BB3D32 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

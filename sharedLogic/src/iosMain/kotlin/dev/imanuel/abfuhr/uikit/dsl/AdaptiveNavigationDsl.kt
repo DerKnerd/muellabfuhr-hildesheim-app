@@ -173,6 +173,8 @@ class AdaptiveNavigationController(
 
         if (prefersConvertibleSidebar) {
             tabController.configureAsConvertibleTabBar()
+        } else if (isIos18()) {
+            tabController.mode = UITabBarControllerModeTabBar
         }
 
         val appearance = UITabBarAppearance().apply {
