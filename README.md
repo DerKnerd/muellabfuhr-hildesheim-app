@@ -23,6 +23,13 @@ Use the run configurations provided by the run widget in your IDE's toolbar. You
 - Android app: `./gradlew :androidApp:assembleDebug`
 - iOS app: open the [/iosApp](./iosApp) directory in Xcode and run it from there.
 
+### Android end-to-end tests
+
+- Run tests on connected Android devices: `./gradlew :androidApp:connectedDebugAndroidTest`
+- Run the complete emulator matrix: `./gradlew :androidApp:androidE2eMatrixGroupDebugAndroidTest`
+
+The managed emulator matrix runs phone and tablet profiles on API 28 and API 37, the API levels verified by the E2E suite. It uses Google APIs system images for the app's maps integration; install the API 28 x86 and API 37 x86_64 system images through Android SDK Manager before running the full matrix.
+
 ---
 
 Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…

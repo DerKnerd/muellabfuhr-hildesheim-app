@@ -1,3 +1,4 @@
+import com.android.build.api.dsl.ManagedVirtualDevice
 import org.jetbrains.kotlin.util.removeSuffixIfPresent
 
 plugins {
@@ -40,6 +41,8 @@ fun computeVersionCode(): Int {
     return versionCode
 }
 
+val androidE2eDevices = mutableListOf<ManagedVirtualDevice>()
+
 android {
     namespace = "dev.imanuel.abfuhr"
     compileSdk {
@@ -54,6 +57,7 @@ android {
         targetSdk {
             version = release(37)
         }
+        testInstrumentationRunner = "dev.imanuel.abfuhr.E2eAndroidJUnitRunner"
         versionCode = computeVersionCode()
         versionName = computeVersionName()
 
@@ -100,6 +104,32 @@ android {
     buildFeatures {
         compose = true
         viewBinding = true
+    }
+
+    testOptions {
+        managedDevices {
+            localDevices {
+                listOf(28, 37).forEach { apiLevel ->
+                    androidE2eDevices += create("phoneApi$apiLevel") {
+                        device = "Pixel 2"
+                        this.apiLevel = apiLevel
+                        systemImageSource = "google_apis"
+                        testedAbi = if (apiLevel == 28) "x86" else "x86_64"
+                    }
+                    androidE2eDevices += create("tabletApi$apiLevel") {
+                        device = "Pixel Tablet"
+                        this.apiLevel = apiLevel
+                        systemImageSource = "google_apis"
+                        testedAbi = if (apiLevel == 28) "x86" else "x86_64"
+                    }
+                }
+            }
+            groups {
+                create("androidE2eMatrix") {
+                    targetDevices.addAll(androidE2eDevices)
+                }
+            }
+        }
     }
 
     composeOptions {
@@ -150,4 +180,10 @@ dependencies {
     implementation(libs.material.kolor)
 
     implementation(project(":sharedLogic"))
+
+    androidTestImplementation(platform(libs.androidx.compose.bom))
+    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+    androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation(libs.androidx.test.runner)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 }

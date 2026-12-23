@@ -44,6 +44,7 @@ variables:
 
 stages:
   - lint
+  - test
   - build
   - deploy-android
   - deploy-ios
@@ -61,6 +62,13 @@ lint-release-app:
     - .build-base
   script:
     - ./gradlew -Pci --console=plain :androidApp:lintAnalyzeRelease -PbuildDir=build --no-daemon
+
+test-android-e2e:
+  stage: test
+  extends:
+    - .build-base
+  script:
+    - ./gradlew -Pci --console=plain :androidApp:androidE2eMatrixGroupDebugAndroidTest -PbuildDir=build --no-daemon
 
 build-android-debug-app:
   stage: build
