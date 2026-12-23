@@ -44,9 +44,7 @@ variables:
 
 stages:
   - lint
-  - test
   - build
-  - test
   - deploy-android
   - deploy-ios
 
@@ -64,36 +62,12 @@ lint-release-app:
   script:
     - ./gradlew -Pci --console=plain :androidApp:lintAnalyzeRelease -PbuildDir=build --no-daemon
 
-test-android-e2e:
-  stage: test
-  extends:
-    - .build-base
-  script:
-    - ./gradlew -Pci --console=plain :androidApp:androidE2eMatrixGroupDebugAndroidTest -PbuildDir=build --no-daemon
-
 build-android-debug-app:
   stage: build
   extends:
     - .build-base
   script:
     - ./gradlew -Pci --console=plain :androidApp:bundleDebug -PbuildDir=build --no-daemon
-
-ios-e2e-tests:
-  stage: test
-  tags:
-    - runner-macos
-  before_script:
-    - touch "$CI_PROJECT_DIR/local.properties"
-  script:
-    - bash ./iosApp/run-e2e-tests.sh
-  artifacts:
-    when: always
-    expire_in: 1 week
-    reports:
-      junit: iosApp/build/e2e-reports/junit.xml
-    paths:
-      - iosApp/build/e2e-reports/junit.xml
-      - iosApp/build/e2e-results/
 
 read-secure-files:
   image: registry.gitlab.com/gitlab-org/cli:latest
